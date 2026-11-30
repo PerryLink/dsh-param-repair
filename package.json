@@ -139,7 +139,7 @@
   "scripts": {
     "test": "node --test",
     "coverage": "node --test --experimental-test-coverage",
-    "check": "node scripts/typecheck-checkout.mjs",
+    "check": "node scripts/typecheck-checkout.mjs && pnpm run typecheck:ci && pnpm test && pnpm run coverage && pnpm run lint && pnpm run verify:self-contained && pnpm run verify:artifacts && node scripts/check-readme-sync.mjs",
     "typecheck:ci": "tsc -p tsconfig.check.ci.json",
     "lint": "oxlint",
     "verify:self-contained": "node scripts/verify-self-contained.mjs",
