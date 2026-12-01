@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-hero-en-dark.webp">
-  <img src="docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="Banner de dsh-param-repair: a la izquierda el título y la propuesta de valor; a la derecha, la retícula de 13 parámetros × 11 proveedores y la tarjeta de reparación determinista de JSON">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="Banner de dsh-param-repair: a la izquierda el título y la propuesta de valor; a la derecha, la retícula de 13 parámetros × 11 proveedores y la tarjeta de reparación determinista de JSON">
 </picture>
 
 # dsh-param-repair
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-param-repair
 El "translate" del nombre es una tabla de correspondencia de parámetros, no traducción automática. Host puro, ESM puro, sin paso de compilación: `index.mjs` y `lib/` son el artefacto publicado.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="Estructura de dsh-param-repair: arriba, la cara de comando /translate lee la tabla 13 × 11 y devuelve una correspondencia; abajo, la máquina de estados de reparación de tools/post-execute y fix_json — puerta de reclamación, extracción y análisis, bucle de estrategias ≤ maxSteps, relleno null de campos obligatorios, validación del subconjunto de esquema y, al final, accept o next() conservando el original">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="Estructura de dsh-param-repair: arriba, la cara de comando /translate lee la tabla 13 × 11 y devuelve una correspondencia; abajo, la máquina de estados de reparación de tools/post-execute y fix_json — puerta de reclamación, extracción y análisis, bucle de estrategias ≤ maxSteps, relleno null de campos obligatorios, validación del subconjunto de esquema y, al final, accept o next() conservando el original">
 </picture>
 
-![dsh-param-repair: ejecución real de terminal](docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

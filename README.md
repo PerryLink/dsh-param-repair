@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-param-repair-hero-zh-light.webp" width="100%" alt="dsh-param-repair 横幅：左侧为插件名与两句价值说明，右侧为 13 个规范参数 × 11 家厂商的映射点阵，以及把坏 JSON 确定性修到能过 schema 校验的修复卡片">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-zh-light.webp" width="100%" alt="dsh-param-repair 横幅：左侧为插件名与两句价值说明，右侧为 13 个规范参数 × 11 家厂商的映射点阵，以及把坏 JSON 确定性修到能过 schema 校验的修复卡片">
 </picture>
 
 # dsh-param-repair
@@ -45,7 +45,7 @@ dsh plugin --profile <name> add dsh-param-repair
 
 ## 它是什么
 
-![dsh-param-repair 真实终端运行](docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -54,8 +54,8 @@ dsh plugin --profile <name> add dsh-param-repair
 名字里的“翻译”指的是厂商参数映射，不是机器翻译。纯主机端、纯 ESM、零构建步骤，`index.mjs` 与 `lib/` 即发布产物。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair 结构图：上栏 /translate 命令面读取 13 × 11 的 rosetta 表并给出单参数映射；下栏 tools/post-execute 与 fix_json 的修复状态机——认领门、围栏提取与解析、≤ maxSteps 的策略循环、必填字段 null 补全、schema 子集校验，最后 accept 或 next() 原样保留">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair 结构图：上栏 /translate 命令面读取 13 × 11 的 rosetta 表并给出单参数映射；下栏 tools/post-execute 与 fix_json 的修复状态机——认领门、围栏提取与解析、≤ maxSteps 的策略循环、必填字段 null 补全、schema 子集校验，最后 accept 或 next() 原样保留">
 </picture>
 
 ## 三步上手

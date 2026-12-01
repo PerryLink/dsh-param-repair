@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-hero-en-dark.webp">
-  <img src="docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="dsh-param-repair banner: title and value statement on the left; on the right, the 13-parameter × 11-vendor mapping lattice and a deterministic JSON repair card">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="dsh-param-repair banner: title and value statement on the left; on the right, the 13-parameter × 11-vendor mapping lattice and a deterministic JSON repair card">
 </picture>
 
 # dsh-param-repair
@@ -50,8 +50,8 @@ dsh plugin --profile <name> add dsh-param-repair
 The "translate" in the name is a vendor parameter mapping table, not machine translation. Pure host, pure ESM, no build step: `index.mjs` and `lib/` are the shipped artifacts.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair structure: the /translate command face reads the 13 × 11 rosetta table and returns a pair mapping; below, the tools/post-execute and fix_json repair state machine — claim gate, fence extraction and parse, a ≤ maxSteps strategy loop, required-field null completion, schema-subset validation, then accept or next() with the original kept">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair structure: the /translate command face reads the 13 × 11 rosetta table and returns a pair mapping; below, the tools/post-execute and fix_json repair state machine — claim gate, fence extraction and parse, a ≤ maxSteps strategy loop, required-field null completion, schema-subset validation, then accept or next() with the original kept">
 </picture>
 
 ## Three-step setup
@@ -131,7 +131,7 @@ tool result (success, JSON text) ──▶ extract fence ──▶ parse
 
 ### Examples
 
-![dsh-param-repair: real terminal run](docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

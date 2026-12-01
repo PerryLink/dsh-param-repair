@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-hero-en-dark.webp">
-  <img src="docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="dsh-param-repair बैनर: बाईं ओर शीर्षक और मूल्य-वाक्य; दाईं ओर 13 पैरामीटर × 11 वेंडर की मैपिंग ग्रिड और नियतात्मक JSON रिपेयर कार्ड">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="dsh-param-repair बैनर: बाईं ओर शीर्षक और मूल्य-वाक्य; दाईं ओर 13 पैरामीटर × 11 वेंडर की मैपिंग ग्रिड और नियतात्मक JSON रिपेयर कार्ड">
 </picture>
 
 # dsh-param-repair
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-param-repair
 नाम का "translate" वेंडर पैरामीटर मैपिंग तालिका है, मशीन अनुवाद नहीं। शुद्ध host, शुद्ध ESM, कोई बिल्ड चरण नहीं: `index.mjs` और `lib/` ही प्रकाशित आर्टिफ़ैक्ट हैं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-param-repair-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair संरचना: ऊपर /translate कमांड फ़ेस 13 × 11 तालिका पढ़कर मैपिंग देता है; नीचे tools/post-execute और fix_json की रिपेयर स्टेट मशीन — क्लेम गेट, फ़ेंस निष्कर्षण और पार्स, ≤ maxSteps रणनीति लूप, अनिवार्य फ़ील्ड का null पूरण, स्कीमा सबसेट सत्यापन, और अंत में accept या मूल मान के साथ next()">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair संरचना: ऊपर /translate कमांड फ़ेस 13 × 11 तालिका पढ़कर मैपिंग देता है; नीचे tools/post-execute और fix_json की रिपेयर स्टेट मशीन — क्लेम गेट, फ़ेंस निष्कर्षण और पार्स, ≤ maxSteps रणनीति लूप, अनिवार्य फ़ील्ड का null पूरण, स्कीमा सबसेट सत्यापन, और अंत में accept या मूल मान के साथ next()">
 </picture>
 
-![dsh-param-repair का असली टर्मिनल रन](docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
