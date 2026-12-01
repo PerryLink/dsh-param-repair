@@ -19,6 +19,10 @@ Standalone DeepSeek Harness plugin repository (`dsh-param-repair`, JS form: pure
 - **Session append is two-argument** — the installed peers (pinned `0.1.7-rc.2`; originally the `0.1.2-rc.1` line) have no append-envelope option, and the two-argument form typechecks against rc.2 and newer builds. `translate/fix` is declared via `types.d.ts` declaration merging and is log-only (counts/flags, never payloads). The append goes through the adaptive gate (`KNOWN_SESSION_EVENT_TYPES` membership first, then the `ignorable`-in-source probe): hosts that know the type append plainly, hosts with the `ignorable` envelope append with the marker, and envelope-less hosts (`0.1.0-rc.6`–`0.1.1-rc.2`, `0.1.2-rc.1`, which fails closed on unknown types at read) get no append — a repair never pollutes the session log, and the repair outcome never depends on the audit.
 - **checkJs boundaries**: `defineTool`'s generic inference cannot be reconciled across the two peer type copies in this JS-form repo, so the `fix_json` options object and a few boundary params carry documented `any` casts; runtime behavior is covered by the assembly tests, and `types.d.ts` documents the public surface. `types.d.ts` anchors the `translate/fix` event merge at **both** `@deepseek-ai/dsh-session/types` and the bare `@deepseek-ai/dsh-session` specifier: the checkout face resolves the session service through the bare entry, so a single-subpath merge silently stops applying there (found while turning `check` into a real checkout face). The repo's `check` gate must stay green.
 
+## Commands
+
+Commands are declared in `package.json` and run from the repository root; `pnpm run check` is the aggregate gate (checkout typecheck, `typecheck:ci`, test, coverage, lint, the `verify:*` scripts and `check-readme-sync.mjs`). `pnpm pack` builds the release tarball.
+
 ## Hard rules applied here
 
 - Registrations are effects (`ctx.effect` with a disposer-returning register); the post-execute listener is the only waterfall and it calls `next()` on every non-claimed path.
@@ -27,9 +31,13 @@ Standalone DeepSeek Harness plugin repository (`dsh-param-repair`, JS form: pure
 - No hardcoded tunables: every switch/bound is a `Config` field (Schemastery, fail-loud) documented in `cordis.patch.yml` and the five-language READMEs.
 - `upstream/` is read-only reference, gitignored, and excluded from the published files; both upstream assets are Apache-2.0 and credited in `THIRD_PARTY_NOTICES.md`.
 
-## Checks
+## Gate
 
 `pnpm test && pnpm run check && pnpm run verify:self-contained && pnpm run verify:artifacts && node scripts/check-readme-sync.mjs && pnpm run check:lockfile && pnpm pack`
+
+## Release
+
+Tag `v<x.y.z>`; `.github/workflows/release.yml` re-runs the gate, publishes to npm with provenance, and creates the GitHub Release from the stamped `CHANGELOG.md` section.
 
 ## Docs
 
