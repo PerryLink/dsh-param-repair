@@ -18,7 +18,7 @@ A pure host-side plugin for DeepSeek Harness:, `/translate` maps 13 canonical pa
 > The `/translate` command, the `fix_json` tool, the `translate/fix` event and every config key are
 > unchanged — migration is just replacing the package name in the profile row.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
