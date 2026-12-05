@@ -15,7 +15,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { CallId } from '../test/call-id.mjs'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import { createSession } from '../test/create-session.mjs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -62,7 +62,7 @@ try {
   if (ctx.tools.get('fix_json') === undefined) {
     throw new Error('Loader composition: fix_json tool is missing from the tools registry')
   }
-  const session = ctx.sessions.create(SessionId('dsh-param-repair-loader-runner'))
+  const session = createSession(ctx, 'dsh-param-repair-loader-runner')
   const agent = /** @type {any} */ ({
     id: session.id,
     options: { provider: 'deepseek', model: 'demo-model' },
@@ -111,7 +111,7 @@ try {
   }
 
   const summary = {
-    tools: ctx.tools.schemas().map(schema => schema.name),
+    tools: ctx.tools.getAll().map(tool => tool.name),
     command: text.split('\n')[0],
     repairOk: ok,
   }

@@ -24,10 +24,14 @@ const entry = join(repositoryRoot, 'index.mjs')
 /** One cordis.yml: real service rows, then the plugin row with config. */
 function configFor(pluginRow, configLines = []) {
   return [
-    "- name: '@deepseek-ai/dsh-session'",
+    "- id: session",
+    "  name: '@deepseek-ai/dsh-session-store'",
+    "- id: session-data-persisted",
+    "  name: '@deepseek-ai/dsh-session-data-persisted'",
+    "- name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-tools'",
-    "- name: '@deepseek-ai/dsh-tool-executor-native'",
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     "- name: '@deepseek-ai/dsh-commands'",
     `- name: ${JSON.stringify(pluginRow)}`,
     ...(configLines.length > 0 ? ['  config: ', ...configLines.map(line => `    ${line}`)] : []),

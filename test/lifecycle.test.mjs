@@ -12,10 +12,12 @@ import assert from 'node:assert/strict'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { CallId } from './call-id.mjs'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
+import { createSession } from './create-session.mjs'
 import * as plugin from '../index.mjs'
 
 /** Structurally complete fake agent over a real session. */
@@ -40,12 +42,12 @@ function makeAgent(/** @type {any} */ session) {
 async function mountHarness() {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  const session = ctx.sessions.create(SessionId('dsh-param-repair-lifecycle'))
+  const session = createSession(ctx, SessionId('dsh-param-repair-lifecycle'))
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined })
   await ctx.plugin(ToolRuntime)
-  // 0.2.2 moved raw batch execution behind a pluggable executor: mounting the
-  // tool runtime alone leaves ctx.tools.execute() without a provider.
-  await ctx.plugin(NativeToolExecutor)
+  // 0.2.3-alpha.4 executes batches through a root registry: mounting the tool
+  // runtime alone leaves ctx.tools.execute() without a selected root.
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(CommandRuntime)
   const agent = /** @type {any} */ (makeAgent(session))
   const pluginFiber = await ctx.plugin(plugin, {})
@@ -93,7 +95,7 @@ test('disposing the contributing fiber removes fix_json and /translate from the 
 test('fix_json keeps the model schema, canonical value, and content blocks stable', async () => {
   const harness = await mountHarness()
   try {
-    const schemas = harness.ctx.tools.schemas()
+    const schemas = harness.ctx.tools.getAll()
     const schema = schemas.find(entry => entry.name === 'fix_json')
     assert.ok(schema !== undefined)
     // The registry's normalized model projection: `required: true` collapses
