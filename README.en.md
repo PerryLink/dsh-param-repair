@@ -296,7 +296,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | Main version **`dsh-v0.2.2-rc.4`** (verified 2026-11-18: dual typecheck rulers + `node --test` 80/80 + self-contained/artifacts gates). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; npm dev/test pins `0.2.2-rc.1`. |
+| Harness | Main version **`dsh-v0.2.3-alpha.4`** (verified 2026-12-09: dual typecheck rulers + `node --test` 81/81 + self-contained/artifacts gates). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; npm dev/test pins `0.2.3-alpha.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Form | Pure-host JS plugin (no browser half, no build step) |
 | Model | Any model — repair is fully deterministic and adds no model calls |
@@ -315,7 +315,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 ```sh
 pnpm install                    # node ^22.19 || >=24.9
-pnpm test                       # node --test: 79 tests (pure lib suites + real-service assembly suite)
+pnpm test                       # node --test: 81 tests (pure lib suites + real-service assembly suite)
 pnpm run check                  # tsc checkJs against types.d.ts
 pnpm run verify:self-contained  # dependency specs resolve from the registry
 pnpm run verify:artifacts       # ESM face imports under plain Node + lib exports present

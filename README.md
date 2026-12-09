@@ -296,7 +296,7 @@ profile patch 中的覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | 主版本 **`dsh-v0.2.2-rc.4`**（2026-11-18 核验：双 typecheck 尺子 + `node --test` 80/80 + self-contained/artifacts 门）。`engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`；npm dev/test 钉号 `0.2.2-rc.1`。 |
+| Harness | 主版本 **`dsh-v0.2.3-alpha.4`**（2026-12-09 核验：双 typecheck 尺子 + `node --test` 81/81 + self-contained/artifacts 门）。`engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`；npm dev/test 钉号 `0.2.3-alpha.4`。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 形态 | 纯 host JS 插件（无浏览器半、无构建步骤） |
 | 模型 | 任意模型——修复完全确定性，不增加模型调用 |
@@ -315,7 +315,7 @@ profile patch 中的覆盖示例：
 
 ```sh
 pnpm install                    # node ^22.19 || >=24.9
-pnpm test                       # node --test：79 个测试（纯函数套件 + 真实服务装配套件）
+pnpm test                       # node --test：81 个测试（纯函数套件 + 真实服务装配套件）
 pnpm run check                  # tsc checkJs，对照 types.d.ts
 pnpm run verify:self-contained  # 依赖声明全部来自 registry
 pnpm run verify:artifacts       # 纯 Node 下 ESM 面可 import + lib 导出齐全

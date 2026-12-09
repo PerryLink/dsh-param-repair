@@ -1,6 +1,6 @@
 {
   "name": "dsh-param-repair",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Vendor parameter mapping and deterministic JSON repair for DeepSeek Harness: the /translate command maps temperature/top_p/max_tokens/stop/system across 11 vendors, and the tools/post-execute repair layer (plus the fix_json tool) fixes broken JSON tool output with escape repair, trailing-comma removal, truncation closure, and required-field completion — never fabricating data",
   "repository": {
     "type": "git",
@@ -73,13 +73,10 @@
     ],
     "compatibility": {
       "dshVersions": [
-        "0.1.2-rc.1",
-        "0.1.5-rc.2",
-        "0.1.7-alpha.2",
-        "0.1.7-rc.1",
-        "0.1.7-rc.2",
         "0.2.1-alpha.1",
-        "0.2.1-rc.2"
+        "0.2.1-rc.2",
+        "0.2.2-rc.4",
+        "0.2.3-alpha.4"
       ]
     },
     "capability": {
