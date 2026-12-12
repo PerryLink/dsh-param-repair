@@ -11,7 +11,7 @@
 
 DeepSeek Harness के लिए शुद्ध host-side प्लगइन:, `/translate` 13 कैनोनिकल पैरामीटर को 11 वेंडर पर मैप करता है, और `tools/post-execute` रिपेयर परत तथा `fix_json` टूल सफल टूल परिणामों के टूटे JSON को तब तक नियतात्मक रूप से ठीक करते हैं जब तक वह स्कीमा सत्यापन पास न कर ले।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

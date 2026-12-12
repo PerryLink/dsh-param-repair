@@ -14,6 +14,7 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { CallId } from './call-id.mjs'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import SessionStore from '@deepseek-ai/dsh-session-store'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
@@ -42,6 +43,7 @@ function makeAgent(/** @type {any} */ session) {
 async function mountHarness() {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(PersistedSessionDataService)
   const session = createSession(ctx, SessionId('dsh-param-repair-lifecycle'))
   ctx.provide('systemPrompt', { tools: () => () => undefined, section: () => () => undefined })
   await ctx.plugin(ToolRuntime)
