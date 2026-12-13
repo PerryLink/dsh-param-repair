@@ -296,7 +296,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | Main version **`dsh-v0.2.3-alpha.4`** (verified 2026-12-09: dual typecheck rulers + `node --test` 81/81 + self-contained/artifacts gates). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; npm dev/test pins `0.2.3-alpha.4`. |
+| Harness | Main version **`dsh-v0.3.0-rc.1`** (verified 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; npm dev/test pins `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Form | Pure-host JS plugin (no browser half, no build step) |
 | Model | Any model — repair is fully deterministic and adds no model calls |

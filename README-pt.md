@@ -7,6 +7,8 @@
 
 # dsh-param-repair
 
+Versão atual `1.0.10`.
+
 **Faça a mesma requisição funcionar em todos os provedores: o JSON quebrado é corrigido na hora, nunca inventando dados.**
 
 Um plugin puramente host-side para o DeepSeek Harness: o, `/translate` mapeia 13 parâmetros canônicos em 11 provedores, e a camada de reparo de `tools/post-execute` mais a ferramenta `fix_json` reparam de forma determinística o JSON quebrado dos resultados bem-sucedidos até ele passar na validação de schema.
@@ -289,7 +291,7 @@ Evidência estática: o `dsh-plugin-doctor` K10–K13 reporta `pass` em todas as
 
 | Superfície | Estado |
 |---|---|
-| Harness | Versão principal **`dsh-v0.2.3-alpha.4`** (verificado em 2026-12-09: régua dupla de typecheck + `node --test` 81/81 + portões self-contained/artifacts). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; pinos npm dev/test `0.2.2-rc.1`. |
+| Harness | Versão principal **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; pinos npm dev/test `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Forma | Plugin JS puramente host (sem metade de navegador, sem etapa de build) |
 | Modelo | Qualquer modelo — o reparo é totalmente determinístico e não adiciona chamadas ao modelo |
