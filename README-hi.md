@@ -47,9 +47,9 @@ dsh plugin --profile <name> add dsh-param-repair
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="dsh-param-repair संरचना: ऊपर /translate कमांड फ़ेस 13 × 11 तालिका पढ़कर मैपिंग देता है; नीचे tools/post-execute और fix_json की रिपेयर स्टेट मशीन — क्लेम गेट, फ़ेंस निष्कर्षण और पार्स, ≤ maxSteps रणनीति लूप, अनिवार्य फ़ील्ड का null पूरण, स्कीमा सबसेट सत्यापन, और अंत में accept या मूल मान के साथ next()">
 </picture>
 
-![dsh-param-repair का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

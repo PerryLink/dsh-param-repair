@@ -3,12 +3,14 @@
     "path": "docs/assets/dsh-param-repair-hero.png",
     "kind": "hero",
     "alt": "dsh-param-repair terminal output",
-    "caption": "Real dsh-param-repair test run; test suite green."
+    "caption": "Illustrative mockup: rendered from dsh-param-repair test run; test suite green.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-param-repair-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-param-repair terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: The same run, assembled line by line.",
+    "illustrative": true
   }
 ]

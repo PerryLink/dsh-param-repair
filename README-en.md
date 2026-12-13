@@ -7,7 +7,7 @@
 
 # dsh-param-repair
 
-Current version `1.0.9`.
+Current version `1.0.10`.
 
 **Make the same request work on every vendor — broken JSON fixed on the spot, never with invented data.**
 
@@ -131,9 +131,9 @@ tool result (success, JSON text) ──▶ extract fence ──▶ parse
 
 ### Examples
 
-![dsh-param-repair: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 

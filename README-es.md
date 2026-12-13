@@ -47,9 +47,9 @@ El "translate" del nombre es una tabla de correspondencia de parámetros, no tra
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-flow-v5-light.svg" width="100%" alt="Estructura de dsh-param-repair: arriba, la cara de comando /translate lee la tabla 13 × 11 y devuelve una correspondencia; abajo, la máquina de estados de reparación de tools/post-execute y fix_json — puerta de reclamación, extracción y análisis, bucle de estrategias ≤ maxSteps, relleno null de campos obligatorios, validación del subconjunto de esquema y, al final, accept o next() conservando el original">
 </picture>
 
-![dsh-param-repair: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
+![dsh-param-repair: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 
