@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-zh-light.webp" width="100%" alt="dsh-param-repair 横幅：左侧为插件名与两句价值说明，右侧为 13 个规范参数 × 11 家厂商的映射点阵，以及把坏 JSON 确定性修到能过 schema 校验的修复卡片">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-tool-card-2026-12-13.png" width="100%" alt="dsh-param-repair 真实截图：DSH Web UI 中 fix_json 工具结果卡片（坏 JSON 修复后通过 schema 校验）与 /translate deepseek openai 的 13 参数映射表">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：同一条会话里，<code>fix_json</code> 工具卡片展示被截断 JSON 的真实修复结果（truncationClosure + trailingComma，通过 schema 校验），下方 <code>/translate deepseek openai</code> 命令返回 13 个规范参数到 OpenAI 字段的映射表。会话由真实工具输出构造成 fixture，命令在 Web UI 中真实执行，非示意图。</sub>
 
 # dsh-param-repair
 
-当前版本 `1.0.10`。
+当前版本 `1.0.11`。
 
 **让同一份请求跑通每一家厂商——坏 JSON 当场修好，绝不编造数据。**
 

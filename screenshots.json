@@ -12,5 +12,75 @@
     "alt": "Animated dsh-param-repair terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-param-repair-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T15:18:26Z",
+    "viewport": "1440x900",
+    "browser": "Chromium 149.0.7827.55 headless via Playwright 1.61.1 (--no-sandbox)",
+    "capture_pipeline": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+    "generation_command": "DSH_HOME=<isolated mktemp dir> dsh web --no-open --port 3527\nPlaywright 1440x900 --no-sandbox: open session toolview-dsh-param-repair-20261213 -> expand turn process / tools group / the [data-tool=\"fix_json\"] card -> type /translate deepseek openai in the composer and run it -> expand its [data-variant=\"others\"] command card -> screenshot",
+    "selectors": {
+      "tool_card": "[data-tool=\"fix_json\"]",
+      "card_state_ok": "[data-tool=\"fix_json\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"fix_json\"] [data-disclosure-row]",
+      "command_card": "[data-variant=\"others\"] [data-disclosure-row][data-expandable=\"true\"] (title `translate`)",
+      "composer": "[role=\"textbox\"]"
+    },
+    "assertions": [
+      "locator([data-tool=\"fix_json\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"fix_json repaired the value (strategies: truncationClosure, trailingComma)\"",
+      "card output contains the repaired JSON object with \"name\": \"widget\" and \"note\": \"a\"",
+      "the /translate card title is \"translate\" and after expanding contains \"deepseek (DeepSeek) → openai (OpenAI)\"",
+      "the expanded mapping lists model, messages, system, temperature, top_p, max_tokens, stream, stop, n, presence_penalty, frequency_penalty, top_k, seed",
+      "page errors == 0"
+    ],
+    "image_sha256": "dc3e029ca0820a527f3cf8f3b985c3eff1db4076d3958b2c74cda8fabddfdbd4",
+    "image_bytes": 107041,
+    "alt": "dsh-param-repair real screenshot: fix_json tool-result card plus the /translate deepseek openai mapping table in the DSH Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the fix_json tool result from a fixture session built with the tool's real output (truncated JSON repaired with truncationClosure + trailingComma, schema-validated), and the /translate deepseek openai command really executed in the same session, listing the 13-parameter mapping. Not a mockup.",
+    "session_id": "toolview-dsh-param-repair-20261213",
+    "session_spec": {
+      "id": "toolview-dsh-param-repair-20261213",
+      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-param-repair",
+      "prompt": "这段 JSON 被截断了，末尾还多了个逗号；帮我确定性地修好，不要补造任何值。",
+      "steps": [
+        {
+          "tool": "fix_json",
+          "args": {
+            "text": "{\"id\": 42, \"name\": \"widget\", \"note\": \"a\",",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "note"
+              ]
+            }
+          },
+          "result_source": "tool.output.render(args, value)[0].text from the plugin's shipped index.mjs (real repaired JSON, ok: true, strategies [truncationClosure, trailingComma], validated true)"
+        }
+      ],
+      "finalText": "修好了：去掉尾逗号（trailingComma）、补上被截断的收尾括号（truncationClosure），结果通过 schema 校验；没有补造任何字段值。",
+      "liveCommand": "/translate deepseek openai executed in the Web UI composer after the fixture turn; its real command card was expanded for the screenshot"
+    }
   }
 ]

@@ -6,6 +6,12 @@
 
 - Docs: the compatibility table now describes the DeepSeek Harness `dsh-v0.3.0-rc.1` line the header already verified on 2026-12-12 — `engines.dsh` = `>=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`, npm dev/test pins `0.3.0-rc.1` — instead of the retired `dsh-v0.2.3-alpha.4` line (the Spanish, Portuguese and Hindi rows also named a stale `0.2.2-rc.1` dev/test pin). The Spanish, Portuguese and Hindi READMEs now state the current version like the Chinese and English ones. No code change.
 
+## [1.0.11] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real Web UI screenshot** instead of an illustrative banner — `docs/assets/dsh-param-repair-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI: a fixture session carrying this plugin's genuine `fix_json` output (a truncated JSON text repaired with `truncationClosure` + `trailingComma` and schema-validated) next to the real `/translate deepseek openai` command, executed in the same session, whose card is expanded to the 13-parameter mapping table. `capture.json` and `screenshots.json` record the capture as `real: true` together with the session spec, generation command, selectors and assertions. The old hero banner, flow diagrams and demo images stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [1.0.10] - 2026-12-13
 
 ### Changed

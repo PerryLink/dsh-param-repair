@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="dsh-param-repair बैनर: बाईं ओर शीर्षक और मूल्य-वाक्य; दाईं ओर 13 पैरामीटर × 11 वेंडर की मैपिंग ग्रिड और नियतात्मक JSON रिपेयर कार्ड">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-tool-card-2026-12-13.png" width="100%" alt="dsh-param-repair वास्तविक स्क्रीनशॉट: DSH Web UI में fix_json टूल-परिणाम कार्ड (टूटा JSON ठीक होकर schema से सत्यापित) और उसके नीचे /translate deepseek openai की 13-पैरामीटर मैपिंग तालिका">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): एक ही सत्र में <code>fix_json</code> टूल कार्ड काटे गए JSON का वास्तविक रिपेयर दिखाता है (truncationClosure + trailingComma, फिर schema सत्यापन), और नीचे <code>/translate deepseek openai</code> कमांड सभी 13 मानक पैरामीटर का OpenAI फ़ील्ड में मैपिंग लौटाता है। सत्र वास्तविक टूल-आउटपुट से बने fixture से है; कमांड Web UI में वास्तव में निष्पादित हुआ। कोई mockup नहीं।</sub>
 
 # dsh-param-repair
 
-वर्तमान संस्करण `1.0.10`।
+वर्तमान संस्करण `1.0.11`।
 
 **एक ही अनुरोध हर वेंडर पर चलाएँ — टूटा हुआ JSON वहीं ठीक हो जाता है, कभी डेटा गढ़कर नहीं।**
 

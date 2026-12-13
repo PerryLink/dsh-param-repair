@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="dsh-param-repair banner: title and value statement on the left; on the right, the 13-parameter × 11-vendor mapping lattice and a deterministic JSON repair card">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-tool-card-2026-12-13.png" width="100%" alt="dsh-param-repair real screenshot: the fix_json tool-result card in the DSH Web UI (broken JSON repaired and validated against the schema) above the 13-parameter /translate deepseek openai mapping table">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): in one session, the <code>fix_json</code> tool card shows the genuine repair of a truncated JSON text (truncationClosure + trailingComma, then schema-validated), and below it the <code>/translate deepseek openai</code> command returns the mapping of all 13 canonical parameters to the OpenAI fields. The session is a fixture built from the real tool output; the command was really executed in the Web UI. Not a mockup.</sub>
 
 # dsh-param-repair
 
-Current version `1.0.10`.
+Current version `1.0.11`.
 
 **Make the same request work on every vendor — broken JSON fixed on the spot, never with invented data.**
 

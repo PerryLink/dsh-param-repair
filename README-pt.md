@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-hero-en-light.webp" width="100%" alt="Banner do dsh-param-repair: à esquerda o título e a proposta de valor; à direita, a grade de 13 parâmetros × 11 provedores e o cartão de reparo determinístico de JSON">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-param-repair/main/docs/assets/dsh-param-repair-tool-card-2026-12-13.png" width="100%" alt="dsh-param-repair captura real: o cartão de resultado da ferramenta fix_json na interface web do DeepSeek Harness (JSON quebrado reparado e validado contra o esquema) acima da tabela de mapeamento de 13 parâmetros de /translate deepseek openai">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): numa mesma sessão, o cartão de <code>fix_json</code> mostra o reparo real de um JSON truncado (truncationClosure + trailingComma e validação contra o esquema), e abaixo o comando <code>/translate deepseek openai</code> devolve o mapeamento dos 13 parâmetros canônicos para os campos da OpenAI. A sessão é um fixture construído a partir da saída real da ferramenta; o comando foi realmente executado na interface web. Não é um mockup.</sub>
 
 # dsh-param-repair
 
-Versão atual `1.0.10`.
+Versão atual `1.0.11`.
 
 **Faça a mesma requisição funcionar em todos os provedores: o JSON quebrado é corrigido na hora, nunca inventando dados.**
 
