@@ -8,7 +8,7 @@
 
 # dsh-param-repair
 
-Versión actual `1.0.11`.
+Versión actual `1.0.12`.
 
 **Haz que la misma petición funcione en todos los proveedores: el JSON roto se repara al instante, nunca inventando datos.**
 
@@ -19,7 +19,7 @@ Un plugin puramente host-side para DeepSeek Harness:, `/translate` asigna 13 par
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-param-repair?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-param-repair)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-param-repair/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-param-repair/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -271,7 +271,7 @@ La reparación es procesamiento de texto en memoria y síncrono, con presupuesto
 
 ## Interoperabilidad con otros plugins DSH
 
-Verificado contra **DSH `0.2.0-rc.2`** (el runtime al que apunta este README) y el conjunto de plugins con más estrellas medido el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.1`** (el runtime al que apunta este README) y el conjunto de plugins con más estrellas medido el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de más estrellas y amplia instalación:
 
@@ -292,7 +292,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informan `pass` en todas las 
 
 | Superficie | Estado |
 |---|---|
-| Harness | Versión principal **`dsh-v0.3.0-rc.1`** (verificado el 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; pines npm dev/test `0.3.0-rc.1`. |
+| Harness | Versión principal **`dsh-v0.3.0-rc.1`** (verificado el 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pines npm dev/test `0.3.0-rc.1`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Forma | Plugin JS puramente host (sin mitad de navegador, sin paso de compilación) |
 | Modelo | Cualquier modelo: la reparación es totalmente determinista y no añade llamadas al modelo |

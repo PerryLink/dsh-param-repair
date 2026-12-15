@@ -8,7 +8,7 @@
 
 # dsh-param-repair
 
-वर्तमान संस्करण `1.0.11`।
+वर्तमान संस्करण `1.0.12`।
 
 **एक ही अनुरोध हर वेंडर पर चलाएँ — टूटा हुआ JSON वहीं ठीक हो जाता है, कभी डेटा गढ़कर नहीं।**
 
@@ -19,7 +19,7 @@ DeepSeek Harness के लिए शुद्ध host-side प्लगइन:,
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-param-repair?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-param-repair)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-param-repair/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-param-repair/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -271,7 +271,7 @@ fix_json failed (INVALID_SCHEMA): #.pattern is not a supported keyword (subset: 
 
 ## अन्य DSH प्लगइनों के साथ इंटरऑपरेबिलिटी
 
-**DSH `0.2.0-rc.2`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को मापे गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
+**DSH `0.3.0-rc.1`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को मापे गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
 
 यह प्लगइन दूसरे प्लगइनों में **हस्तक्षेप नहीं** करता, उन व्यापक रूप से इंस्टॉल उच्च-स्टार प्लगइनों में भी नहीं:
 
@@ -292,7 +292,7 @@ fix_json failed (INVALID_SCHEMA): #.pattern is not a supported keyword (subset: 
 
 | सतह | स्थिति |
 |---|---|
-| Harness | मुख्य संस्करण **`dsh-v0.3.0-rc.1`** (2026-12-12 को सत्यापित)। `engines.dsh` = `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0`; npm dev/test पिन `0.3.0-rc.1`। |
+| Harness | मुख्य संस्करण **`dsh-v0.3.0-rc.1`** (2026-12-12 को सत्यापित)। `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; npm dev/test पिन `0.3.0-rc.1`। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | रूप | शुद्ध host JS प्लगइन (कोई ब्राउज़र भाग नहीं, कोई बिल्ड चरण नहीं) |
 | मॉडल | कोई भी मॉडल — रिपेयर पूरी तरह नियतात्मक है और कोई अतिरिक्त मॉडल कॉल नहीं जोड़ता |
