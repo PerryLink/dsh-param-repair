@@ -8,13 +8,13 @@
 
 # dsh-param-repair
 
-Versión actual `1.0.12`.
+Versión actual `1.0.13`.
 
 **Haz que la misma petición funcione en todos los proveedores: el JSON roto se repara al instante, nunca inventando datos.**
 
 Un plugin puramente host-side para DeepSeek Harness:, `/translate` asigna 13 parámetros canónicos a 11 proveedores, y la capa de reparación de `tools/post-execute` junto con la herramienta `fix_json` reparan de forma determinista el JSON roto de los resultados correctos hasta que pasa la validación del esquema.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -271,7 +271,7 @@ La reparación es procesamiento de texto en memoria y síncrono, con presupuesto
 
 ## Interoperabilidad con otros plugins DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (el runtime al que apunta este README) y el conjunto de plugins con más estrellas medido el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (el runtime al que apunta este README) y el conjunto de plugins con más estrellas medido el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de más estrellas y amplia instalación:
 
@@ -292,7 +292,7 @@ Evidencia estática: `dsh-plugin-doctor` K10–K13 informan `pass` en todas las 
 
 | Superficie | Estado |
 |---|---|
-| Harness | Versión principal **`dsh-v0.3.0-rc.1`** (verificado el 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pines npm dev/test `0.3.0-rc.1`. |
+| Harness | Versión principal **`dsh-v0.3.0-rc.4`** (verificado el 2026-12-18). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pines npm dev/test `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Forma | Plugin JS puramente host (sin mitad de navegador, sin paso de compilación) |
 | Modelo | Cualquier modelo: la reparación es totalmente determinista y no añade llamadas al modelo |

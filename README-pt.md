@@ -8,13 +8,13 @@
 
 # dsh-param-repair
 
-Versão atual `1.0.12`.
+Versão atual `1.0.13`.
 
 **Faça a mesma requisição funcionar em todos os provedores: o JSON quebrado é corrigido na hora, nunca inventando dados.**
 
 Um plugin puramente host-side para o DeepSeek Harness: o, `/translate` mapeia 13 parâmetros canônicos em 11 provedores, e a camada de reparo de `tools/post-execute` mais a ferramenta `fix_json` reparam de forma determinística o JSON quebrado dos resultados bem-sucedidos até ele passar na validação de schema.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -271,7 +271,7 @@ O reparo é processamento de texto em memória e síncrono, com orçamentos fixo
 
 ## Interoperabilidade com outros plugins DSH
 
-Verificado contra o **DSH `0.3.0-rc.1`** (o runtime para o qual este README aponta) e o conjunto de plugins com mais estrelas medido em 2026-10-05.
+Verificado contra o **DSH `0.3.0-rc.4`** (o runtime para o qual este README aponta) e o conjunto de plugins com mais estrelas medido em 2026-10-05.
 
 Este plugin **não interfere** em outros plugins, incluindo os de mais estrelas e amplamente instalados:
 
@@ -292,7 +292,7 @@ Evidência estática: o `dsh-plugin-doctor` K10–K13 reporta `pass` em todas as
 
 | Superfície | Estado |
 |---|---|
-| Harness | Versão principal **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pinos npm dev/test `0.3.0-rc.1`. |
+| Harness | Versão principal **`dsh-v0.3.0-rc.4`** (verificado em 2026-12-18). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; pinos npm dev/test `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Forma | Plugin JS puramente host (sem metade de navegador, sem etapa de build) |
 | Modelo | Qualquer modelo — o reparo é totalmente determinístico e não adiciona chamadas ao modelo |

@@ -8,7 +8,7 @@
 
 # dsh-param-repair
 
-Current version `1.0.12`.
+Current version `1.0.13`.
 
 **Make the same request work on every vendor — broken JSON fixed on the spot, never with invented data.**
 
@@ -19,7 +19,7 @@ A pure host-side plugin for DeepSeek Harness:, `/translate` maps 13 canonical pa
 > The `/translate` command, the `fix_json` tool, the `translate/fix` event and every config key are
 > unchanged — migration is just replacing the package name in the profile row.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -276,7 +276,7 @@ Repair is synchronous in-memory text processing with fixed budgets: the strategy
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.3.0-rc.1`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.3.0-rc.4`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 
@@ -297,7 +297,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 
 | Surface | Status |
 |---|---|
-| Harness | Main version **`dsh-v0.3.0-rc.1`** (verified 2026-12-12). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; npm dev/test pins `0.3.0-rc.1`. |
+| Harness | Main version **`dsh-v0.3.0-rc.4`** (verified 2026-12-18). `engines.dsh` = `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; npm dev/test pins `0.3.0-rc.4`. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Form | Pure-host JS plugin (no browser half, no build step) |
 | Model | Any model — repair is fully deterministic and adds no model calls |
