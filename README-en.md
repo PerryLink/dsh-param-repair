@@ -8,7 +8,7 @@
 
 # dsh-param-repair
 
-Current version `1.0.13`.
+Current version `1.0.14`.
 
 **Make the same request work on every vendor — broken JSON fixed on the spot, never with invented data.**
 
