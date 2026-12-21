@@ -8,7 +8,7 @@
 
 # dsh-param-repair
 
-Versión actual `1.0.14`.
+Versión actual `1.0.15`.
 
 **Haz que la misma petición funcione en todos los proveedores: el JSON roto se repara al instante, nunca inventando datos.**
 

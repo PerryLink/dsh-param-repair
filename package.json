@@ -1,6 +1,6 @@
 {
   "name": "dsh-param-repair",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "Vendor parameter mapping and deterministic JSON repair for DeepSeek Harness: /translate maps LLM params across 11 vendors, and the tools/post-execute layer plus fix_json repair broken JSON output without fabricating data.",
   "repository": {
     "type": "git",
