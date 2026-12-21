@@ -1,7 +1,7 @@
 {
   "name": "dsh-param-repair",
   "version": "1.0.14",
-  "description": "Vendor parameter mapping and deterministic JSON repair for DeepSeek Harness: the /translate command maps temperature/top_p/max_tokens/stop/system across 11 vendors, and the tools/post-execute repair layer (plus the fix_json tool) fixes broken JSON tool output with escape repair, trailing-comma removal, truncation closure, and required-field completion — never fabricating data",
+  "description": "Vendor parameter mapping and deterministic JSON repair for DeepSeek Harness: /translate maps LLM params across 11 vendors, and the tools/post-execute layer plus fix_json repair broken JSON output without fabricating data.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PerryLink/dsh-param-repair.git"
@@ -108,8 +108,8 @@
     "tooling"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.9.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "packageManager": "pnpm@11.7.0",
   "peerDependencies": {
@@ -138,7 +138,7 @@
     "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
     "@deepseek-ai/dsh-working-directory": "0.3.0-rc.4",
     "@deepseek-ai/schemastery": "3.20.1",
-    "@types/node": "^22.19.0",
+    "@types/node": "^24.0.0",
     "oxlint": "0.18.1",
     "typescript": "^5.9.0"
   },

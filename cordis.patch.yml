@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail
 # the profile load loudly. See README.md "Configuration" for the full table.
 - insert:
-    - id: dsh-param-repair
+    - id: perrylink-param-repair
       name: dsh-param-repair
       config:
         # Master switch: false registers nothing at all.
