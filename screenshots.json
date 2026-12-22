@@ -1,19 +1,5 @@
 [
   {
-    "path": "docs/assets/dsh-param-repair-hero.png",
-    "kind": "hero",
-    "alt": "dsh-param-repair terminal output",
-    "caption": "Illustrative mockup: rendered from dsh-param-repair test run; test suite green.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-param-repair-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-param-repair terminal session",
-    "caption": "Illustrative mockup: The same run, assembled line by line.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-param-repair-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "real": true,
@@ -46,41 +32,6 @@
     "image_bytes": 107041,
     "alt": "dsh-param-repair real screenshot: fix_json tool-result card plus the /translate deepseek openai mapping table in the DSH Web UI",
     "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the fix_json tool result from a fixture session built with the tool's real output (truncated JSON repaired with truncationClosure + trailingComma, schema-validated), and the /translate deepseek openai command really executed in the same session, listing the 13-parameter mapping. Not a mockup.",
-    "session_id": "toolview-dsh-param-repair-20261213",
-    "session_spec": {
-      "id": "toolview-dsh-param-repair-20261213",
-      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-param-repair",
-      "prompt": "这段 JSON 被截断了，末尾还多了个逗号；帮我确定性地修好，不要补造任何值。",
-      "steps": [
-        {
-          "tool": "fix_json",
-          "args": {
-            "text": "{\"id\": 42, \"name\": \"widget\", \"note\": \"a\",",
-            "schema": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "integer"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "note": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "note"
-              ]
-            }
-          },
-          "result_source": "tool.output.render(args, value)[0].text from the plugin's shipped index.mjs (real repaired JSON, ok: true, strategies [truncationClosure, trailingComma], validated true)"
-        }
-      ],
-      "finalText": "修好了：去掉尾逗号（trailingComma）、补上被截断的收尾括号（truncationClosure），结果通过 schema 校验；没有补造任何字段值。",
-      "liveCommand": "/translate deepseek openai executed in the Web UI composer after the fixture turn; its real command card was expanded for the screenshot"
-    }
+    "session_id": "toolview-dsh-param-repair-20261213"
   }
 ]

@@ -1,24 +1,38 @@
-// Five-language README sync gate: every README must carry the same number of
-// `## ` sections as the English source, document the same configuration-table
-// keys, and state the install command. Section headings may be translated;
-// the English file is the source of truth.
-import { readFileSync } from 'node:fs'
+// Multilingual README sync gate (v2.1): every README must carry the same
+// number of `## ` sections, state the install command, and document the same
+// core configuration keys (full 13 keys live in docs/configuration.md).
+import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const FILES = ['README-en.md', 'README.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
-const REQUIRED_CONFIG_KEYS = ['enabled', 'repair.enabled', 'repair.toolNames', 'repair.strategies.escapeRepair', 'repair.strategies.trailingComma', 'repair.strategies.truncationClosure', 'repair.strategies.fieldCompletion', 'repair.maxSteps', 'diffMaxChars', 'diffMaxEntries', 'registerCommand', 'registerTool']
+const REQUIRED_CONFIG_KEYS = [
+  'enabled',
+  'repair.enabled',
+  'repair.toolNames',
+  'repair.maxSteps',
+  'diffMaxChars',
+  'registerCommand',
+  'registerTool',
+]
 
 const sectionCount = (/** @type {string} */ text) => (text.match(/^## /gmu) ?? []).length
-const contents = FILES.map(file => readFileSync(path.join(root, file), 'utf8'))
-const [source] = contents
 const failures = []
+const contents = FILES.map((file) => {
+  const filePath = path.join(root, file)
+  if (!existsSync(filePath)) {
+    failures.push(`${file} is missing`)
+    return ''
+  }
+  return readFileSync(filePath, 'utf8')
+})
+const [source] = contents
 const expectedSections = sectionCount(source)
 
-for (let i = 1; i < FILES.length; i++) {
+for (let i = 0; i < FILES.length; i++) {
   const text = contents[i]
-  if (text === undefined) continue
+  if (text === undefined || text === '') continue
   if (sectionCount(text) !== expectedSections) {
     failures.push(`${FILES[i]}: ${sectionCount(text)} '## ' sections, expected ${expectedSections}`)
   }
@@ -33,4 +47,4 @@ if (failures.length > 0) {
   console.error(failures.join('\n'))
   process.exit(1)
 }
-console.log(`readme-sync: all ${FILES.length} READMEs share ${expectedSections} sections, the install command, and ${REQUIRED_CONFIG_KEYS.length} config keys`)
+console.log(`readme-sync: all ${FILES.length} READMEs share ${expectedSections} sections, the install command, and ${REQUIRED_CONFIG_KEYS.length} core config keys`)

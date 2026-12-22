@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Vendor parameter mapping & JSON repair",
-    "description": "Make the same request work on every vendor — broken JSON fixed on the spot, never with invented data."
+    "description": "Map 13 canonical LLM parameters across 11 vendors via /translate and deterministically repair malformed tool-result JSON with schema validation.",
+    "detail": "README-en.md"
   }
 }
