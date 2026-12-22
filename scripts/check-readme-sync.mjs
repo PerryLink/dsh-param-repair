@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Multilingual README sync gate (v2.1): every README must carry the same
 // number of `## ` sections, state the install command, and document the same
 // core configuration keys (full 13 keys live in docs/configuration.md).
