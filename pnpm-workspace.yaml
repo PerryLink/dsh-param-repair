@@ -2,6 +2,7 @@
 packages:
   - .
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - '@deepseek-ai/cordis@4.0.2 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
   - '@deepseek-ai/cosmokit@1.8.3 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
   - '@deepseek-ai/dsh-brand@0.1.2-alpha.3 || 0.2.1-alpha.1 || 0.3.0-alpha.1 || 0.3.0-rc.1 || 0.3.0-rc.4'
