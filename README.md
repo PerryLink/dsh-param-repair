@@ -35,7 +35,16 @@ dsh plugin --profile web add dsh-param-repair
 ```
 
 2. 重启对应的 DSH profile。
-3. 在会话中输入 `/translate deepseek openai` 查看跨厂商参数对照，或直接让模型调用 `fix_json` 修复损坏的 JSON 文本；已配置在 `repair.toolNames` 中的工具结果会自动进入后置修复通道。
+3. 在会话中输入 `/translate deepseek openai` 查看跨厂商参数对照，或直接让模型调用 `fix_json` 修复损坏的 JSON 文本。
+
+> **自动后置修复默认关闭**：`repair.toolNames` 默认为 `[]`，**未配置白名单前 `tools/post-execute` 自动修复钩子不会触发**。如需自动修复指定工具返回的损坏 JSON，请在 profile 配置中添加：
+>
+> ```yaml
+> plugins:
+>   dsh-param-repair:
+>     repair:
+>       toolNames: ["your_tool_name"]
+> ```
 
 ## 核心能力
 

@@ -35,7 +35,16 @@ dsh plugin --profile web add dsh-param-repair
 ```
 
 2. Restart the DSH profile.
-3. Run `/translate deepseek openai` to inspect cross-vendor parameter mappings, call `fix_json` directly on broken JSON, or configure `repair.toolNames` for automatic post-execute repair.
+3. Run `/translate deepseek openai` to inspect cross-vendor parameter mappings, or call `fix_json` directly on broken JSON.
+
+> **Auto-repair hook is off by default**: `repair.toolNames` defaults to `[]`, so the `tools/post-execute` hook is a no-op until you allowlist target tools in your profile config:
+>
+> ```yaml
+> plugins:
+>   dsh-param-repair:
+>     repair:
+>       toolNames: ["your_tool_name"]
+> ```
 
 ## Core Capabilities
 

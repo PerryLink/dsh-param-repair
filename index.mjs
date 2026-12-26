@@ -24,6 +24,7 @@
 import z from '@deepseek-ai/schemastery'
 import { KNOWN_SESSION_EVENT_TYPES } from '@deepseek-ai/dsh-session'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { formatSetupHintText, toStructuredSetupHint, SETUP_HINT_SCHEMA } from './lib/setup-hint.mjs'
 import {
   describeVendor,
   vendorIds,
@@ -468,13 +469,15 @@ export function fixJsonTool(resolved) {
             },
             additionalProperties: false,
           },
+          setupHint: SETUP_HINT_SCHEMA,
         },
         additionalProperties: false,
       },
       render(/** @type {any} */ _args, /** @type {any} */ value) {
-        const result = /** @type {{ ok: boolean, repaired?: string, strategies?: string[], error?: { code: string, message: string } }} */ (value)
+        const result = /** @type {{ ok: boolean, repaired?: string, strategies?: string[], error?: { code: string, message: string }, setupHint?: any }} */ (value)
         if (!result.ok) {
-          return [{ type: 'text', text: `fix_json failed (${result.error?.code ?? 'unknown'}): ${result.error?.message ?? ''}` }]
+          const hint = result.setupHint ? `\n${formatSetupHintText(result.setupHint)}` : ''
+          return [{ type: 'text', text: `fix_json failed (${result.error?.code ?? 'unknown'}): ${result.error?.message ?? ''}${hint}` }]
         }
         return [{ type: 'text', text: `fix_json repaired the value${result.strategies !== undefined && result.strategies.length > 0 ? ` (strategies: ${result.strategies.join(', ')})` : ''}:\n${result.repaired ?? ''}` }]
       },
@@ -485,7 +488,19 @@ export function fixJsonTool(resolved) {
       const schema = parsed.schema ?? {}
       const schemaViolations = validateSchema(schema)
       if (schemaViolations.length > 0) {
-        return { ok: false, diff: [], strategies: [], truncated: false, validated: false, error: { code: 'INVALID_SCHEMA', message: schemaViolations.join('; ') } }
+        return {
+          ok: false,
+          diff: [],
+          strategies: [],
+          truncated: false,
+          validated: false,
+          error: { code: 'INVALID_SCHEMA', message: schemaViolations.join('; ') },
+          setupHint: toStructuredSetupHint({
+            code: 'E_PARAM_INVALID_SCHEMA',
+            summary: '传入的 JSON Schema 不符合受支持子集规范。',
+            nextAction: '检查 schema 仅使用 type/oneOf/properties/required/additionalProperties/items/enum/const，或省略 schema 做纯语法修复。',
+          }),
+        }
       }
       const strategies = {
         escapeRepair: parsed.strategies?.escapeRepair ?? resolved.repair.strategies.escapeRepair,
@@ -495,7 +510,19 @@ export function fixJsonTool(resolved) {
       }
       const extracted = extractJsonFromText(text)
       if (!looksLikeJsonText(extracted)) {
-        return { ok: false, diff: [], strategies: [], truncated: false, validated: false, error: { code: 'NOT_JSON_TEXT', message: 'text does not carry a JSON object or array' } }
+        return {
+          ok: false,
+          diff: [],
+          strategies: [],
+          truncated: false,
+          validated: false,
+          error: { code: 'NOT_JSON_TEXT', message: 'text does not carry a JSON object or array' },
+          setupHint: toStructuredSetupHint({
+            code: 'E_PARAM_NOT_JSON',
+            summary: '输入文本未包含可识别的 JSON 对象或数组片段。',
+            nextAction: '传入完整或截断的 JSON 文本（支持 Markdown ```json 代码块）后重试。',
+          }),
+        }
       }
       const outcome = repairJsonText(extracted, schema, { strategies, maxSteps: resolved.repair.maxSteps })
       const diff = sanitizeDiff(outcome.diff, { maxChars: resolved.diffMaxChars, maxEntries: resolved.diffMaxEntries })
@@ -507,6 +534,11 @@ export function fixJsonTool(resolved) {
           truncated: diff.truncated || outcome.truncated,
           validated: outcome.validated,
           error: { code: outcome.error?.code ?? 'UNREPAIRABLE', message: outcome.error?.message ?? 'repair failed' },
+          setupHint: toStructuredSetupHint({
+            code: 'E_PARAM_UNREPAIRABLE',
+            summary: outcome.error?.message ?? 'JSON 修复未通过确定性策略或 Schema 校验。',
+            nextAction: '核对原始输出是否缺失关键字段，或放宽 strategies / schema 约束后重试。',
+          }),
         }
       }
       return {
