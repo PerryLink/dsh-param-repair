@@ -593,7 +593,7 @@ export function apply(ctx, config) {
   // Consumer — the post-execute listener consumes tool results and rewrites repaired canonical values.
   if (resolved.repair.enabled) {
     ctx.on('tools/post-execute', async (/** @type {any} */ exec, /** @type {any} */ result, next) => {
-      if (ctx.fiber?.signal?.aborted) return next()
+      if ((/** @type {any} */ (ctx.fiber))?.signal?.aborted) return next()
       // Failures are never flipped into successes; broken JSON that already
       // failed schema validation stays a failure.
       if (result.isError) return next()
