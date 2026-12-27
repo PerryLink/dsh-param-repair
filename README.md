@@ -20,6 +20,11 @@ dsh plugin --profile web add dsh-param-repair
 > npm 累计下载量：**4,101**（2026-11-08 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-param-repair)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
 
+
+### 装完后第一句试试
+
+> 使用 dsh-param-repair 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-param-repair` 是面向 DeepSeek Harness 的纯主机端 ESM 插件（零构建步骤）。它提供两项确定性能力：一是通过 `/translate` 与 `lib/rosetta.mjs` 将 13 个规范 LLM 请求参数映射到 11 家主流模型厂商；二是通过 `tools/post-execute` 监听器与 `fix_json` 工具，在不编造业务值的前提下将成功工具结果里的损坏 JSON 修复至通过 schema 校验。
@@ -45,6 +50,11 @@ dsh plugin --profile web add dsh-param-repair
 >     repair:
 >       toolNames: ["your_tool_name"]
 > ```
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -91,7 +101,7 @@ dsh plugin --profile web add dsh-param-repair
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 协议 `harness-profile` · 许可证 `Apache-2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 协议 `harness-profile` · 许可证 `Apache-2.0`
 <!-- automd:compat -->
 
 ## 扩展与进阶
