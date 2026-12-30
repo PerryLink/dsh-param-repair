@@ -24,6 +24,7 @@
 import z from '@deepseek-ai/schemastery'
 import { KNOWN_SESSION_EVENT_TYPES } from '@deepseek-ai/dsh-session'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { isFiberLive, lookupToolRegistration as lookupCoreToolRegistration } from '@perrylink/dsh-core/runtime/lifecycle'
 import { formatSetupHintText, toStructuredSetupHint, SETUP_HINT_SCHEMA } from './lib/setup-hint.mjs'
 import {
   describeVendor,
@@ -561,7 +562,7 @@ export function fixJsonTool(resolved) {
  * @param {object} config - raw loader config.
  */
 export function apply(ctx, config) {
-  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const resolved = resolveConfig(config)
   if (!resolved.enabled) return
   const logger = ctx.logger(name)
@@ -597,28 +598,21 @@ export function apply(ctx, config) {
   // only exposes `run_code`; fall back to exec-scoped / list / resolve registries so schema-driven repair
   // continues working seamlessly in both `ptc` and `standard` modes.
   const lookupToolRegistration = (/** @type {any} */ exec) => {
-    const direct = ctx.tools.get?.(exec.name)
-    if (direct !== undefined) return direct
+    const coreHit = lookupCoreToolRegistration(ctx, exec.name, exec?.scope)
+    if (coreHit !== undefined) return coreHit
     const execTool = exec?.tool ?? exec?.definition
     if (execTool !== undefined) return execTool
-    const scoped = exec?.scope?.tools?.get?.(exec.name) ?? exec?.agent?.ctx?.tools?.get?.(exec.name)
-    if (scoped !== undefined) return scoped
-    if (typeof ctx.tools.list === 'function') {
-      const listed = ctx.tools.list()
-      if (Array.isArray(listed)) return listed.find(t => t?.name === exec.name)
-    }
-    return undefined
+    return lookupCoreToolRegistration(exec?.scope, exec.name) ?? lookupCoreToolRegistration(exec?.agent?.ctx, exec.name)
   }
 
   if (resolved.repair.enabled) {
     ctx.on('tools/post-execute', async (/** @type {any} */ exec, /** @type {any} */ result, next) => {
-      const fiber = /** @type {any} */ (ctx.fiber)
-      if (fiber?.isDisposed === true || fiber?.isLive === false || fiber?.signal?.aborted) return next()
+      if (!isFiberLive(ctx)) return next()
       // Failures are never flipped into successes; broken JSON that already
       // failed schema validation stays a failure.
       if (result.isError) return next()
       if (typeof result.value !== 'string' || result.value === '') return next()
-      const definition = lookupToolRegistration(exec)
+      const definition = /** @type {any} */ (lookupToolRegistration(exec))
       const schema = definition?.output?.schema
       if (!repairIntended(schema, exec.name, resolved.repair.toolNames)) return next()
 
