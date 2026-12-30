@@ -23,7 +23,7 @@ dsh plugin --profile web add dsh-param-repair
 
 ### 装完后第一句试试
 
-> 使用 dsh-param-repair 对当前工作区执行一次快速检查并输出结构化摘要。
+> 输入 `/translate deepseek openai` 查看跨厂商参数映射，或让我用 `fix_json` 修复一段带尾逗号与截断括号的 JSON 输出。
 
 ## 简介
 
@@ -61,7 +61,7 @@ dsh plugin --profile web add dsh-param-repair
 - **13 参数 × 11 厂商对照与转换**：覆盖 OpenAI、ERNIE、Qwen、Anthropic、Google、DeepSeek、Mistral、Cohere、xAI、Groq、Azure，支持通过 `/translate` 查表以及在代码中调用 `transformRequest` 转换请求体。
 - **确定性 JSON 修复管线**：依次执行围栏提取（fence extraction）、转义修复（`escapeRepair`）、尾逗号清理（`trailingComma`）、截断闭合（`truncationClosure`）与仅限可空字段补齐（`fieldCompletion`）。
 - **有界 Schema 校验且绝不编造**：支持有界 JSON Schema 子集校验，绝不填充非空虚构值，也绝不将原本失败的工具调用伪装成成功结果。
-- **自动后置修复与审计事件**：在 `tools/post-execute` 阶段按白名单自动介入，并在发生修复时向会话写入 `translate/fix` 差异记录（受 `diffMaxChars` 控制）。
+- **自动后置修复与 0.4.1 PTC 兼容**：在 `tools/post-execute` 阶段按白名单自动介入，并在发生修复时向会话写入 `translate/fix` 差异记录（受 `diffMaxChars` 控制）；`fix_json` 标注只读 `isConcurrencySafe` 且适配 `0.4.1-alpha.1` 默认 PTC（`run_code`）工具作用域查找。
 
 ## 工作原理
 
@@ -101,8 +101,8 @@ dsh plugin --profile web add dsh-param-repair
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 协议 `harness-profile` · 许可证 `Apache-2.0`
-<!-- automd:compat -->
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` 默认 PTC 模式与双模兼容）· Node `^24.22.3 || >=26.13.1` · 协议 `harness-profile` · 许可证 `Apache-2.0` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
+<!-- /automd:compat -->
 
 ## 扩展与进阶
 
@@ -131,3 +131,4 @@ pnpm run check
 基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->

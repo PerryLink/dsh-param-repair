@@ -421,7 +421,7 @@ export function fixJsonTool(resolved) {
   return defineTool(/** @type {any} */ ({
     name: 'fix_json',
     description:
-      'Repair one broken JSON text against an optional JSON Schema using deterministic strategies only (escape repair, trailing-comma removal, truncation closure, required-field completion). Never invents values: missing required fields are filled with explicit null placeholders, and the result must validate against the schema or the original text is returned untouched with a structured error.',
+      'Repair one broken JSON text against an optional JSON Schema using deterministic strategies only (escape repair, trailing-comma removal, truncation closure, required-field completion). Never…',
     parameters: {
       text: { type: 'string', description: 'The broken JSON text (a markdown ```json fence is extracted automatically).', required: true },
       schema: { type: 'json', description: 'Optional JSON Schema root (subset: type/oneOf/properties/required/additionalProperties/items/enum/const). Omit or pass {} for syntax-only repair.' },
@@ -482,6 +482,7 @@ export function fixJsonTool(resolved) {
         return [{ type: 'text', text: `fix_json repaired the value${result.strategies !== undefined && result.strategies.length > 0 ? ` (strategies: ${result.strategies.join(', ')})` : ''}:\n${result.repaired ?? ''}` }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(/** @type {any} */ args, /** @type {any} */ _exec) {
       const parsed = /** @type {{ text: string, schema?: unknown, strategies?: { escapeRepair?: boolean, trailingComma?: boolean, truncationClosure?: boolean, fieldCompletion?: boolean } }} */ (args)
       const text = typeof parsed.text === 'string' ? parsed.text : ''
@@ -560,6 +561,7 @@ export function fixJsonTool(resolved) {
  * @param {object} config - raw loader config.
  */
 export function apply(ctx, config) {
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   if (!resolved.enabled) return
   const logger = ctx.logger(name)
@@ -591,14 +593,32 @@ export function apply(ctx, config) {
   }
 
   // Consumer — the post-execute listener consumes tool results and rewrites repaired canonical values.
+  // PTC-safe tool lookup: under DSH 0.4.1-alpha.1 default Agent Mode (`ptc`), root `ctx.tools.get(name)`
+  // only exposes `run_code`; fall back to exec-scoped / list / resolve registries so schema-driven repair
+  // continues working seamlessly in both `ptc` and `standard` modes.
+  const lookupToolRegistration = (/** @type {any} */ exec) => {
+    const direct = ctx.tools.get?.(exec.name)
+    if (direct !== undefined) return direct
+    const execTool = exec?.tool ?? exec?.definition
+    if (execTool !== undefined) return execTool
+    const scoped = exec?.scope?.tools?.get?.(exec.name) ?? exec?.agent?.ctx?.tools?.get?.(exec.name)
+    if (scoped !== undefined) return scoped
+    if (typeof ctx.tools.list === 'function') {
+      const listed = ctx.tools.list()
+      if (Array.isArray(listed)) return listed.find(t => t?.name === exec.name)
+    }
+    return undefined
+  }
+
   if (resolved.repair.enabled) {
     ctx.on('tools/post-execute', async (/** @type {any} */ exec, /** @type {any} */ result, next) => {
-      if ((/** @type {any} */ (ctx.fiber))?.signal?.aborted) return next()
+      const fiber = /** @type {any} */ (ctx.fiber)
+      if (fiber?.isDisposed === true || fiber?.isLive === false || fiber?.signal?.aborted) return next()
       // Failures are never flipped into successes; broken JSON that already
       // failed schema validation stays a failure.
       if (result.isError) return next()
       if (typeof result.value !== 'string' || result.value === '') return next()
-      const definition = ctx.tools.get(exec.name)
+      const definition = lookupToolRegistration(exec)
       const schema = definition?.output?.schema
       if (!repairIntended(schema, exec.name, resolved.repair.toolNames)) return next()
 
