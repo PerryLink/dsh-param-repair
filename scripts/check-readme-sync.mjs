@@ -1,13 +1,27 @@
 // @ts-nocheck
-// Multilingual README sync gate (v2.1): every README must carry the same
-// number of `## ` sections, state the install command, and document the same
-// core configuration keys (full 13 keys live in docs/configuration.md).
+// Multilingual README sync gate (v2.2, 11 languages): every README must carry
+// the canonical 11-language switcher, the same number of `## ` sections, the
+// install command, and the same core configuration keys (full 13 keys live in
+// docs/configuration.md).
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const FILES = ['README-en.md', 'README.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+const FILES = [
+  'README.md',
+  'README-zh-TW.md',
+  'README-en.md',
+  'README-ja.md',
+  'README-ko.md',
+  'README-hi.md',
+  'README-es.md',
+  'README-pt.md',
+  'README-fr.md',
+  'README-de.md',
+  'README-ru.md',
+]
+const SWITCHER = '[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)'
 const REQUIRED_CONFIG_KEYS = [
   'enabled',
   'repair.enabled',
@@ -34,6 +48,9 @@ const expectedSections = sectionCount(source)
 for (let i = 0; i < FILES.length; i++) {
   const text = contents[i]
   if (text === undefined || text === '') continue
+  if (!text.includes(SWITCHER)) {
+    failures.push(`${FILES[i]} is missing the canonical 11-language switcher`)
+  }
   if (sectionCount(text) !== expectedSections) {
     failures.push(`${FILES[i]}: ${sectionCount(text)} '## ' sections, expected ${expectedSections}`)
   }
